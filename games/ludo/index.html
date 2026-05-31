@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ليدو · Game Hub</title>
+  <link rel="stylesheet" href="../../css/theme.css" />
+  <link rel="stylesheet" href="ludo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
+</head>
+<body>
+  <div class="container game-shell">
+    <div id="header"></div>
+    <div id="status" class="status-bar"></div>
+
+    <div class="ludo-layout">
+      <div class="board-wrap panel">
+        <div id="board" class="ludo-board"></div>
+      </div>
+
+      <aside class="ludo-side">
+        <div class="panel side-card">
+          <h3>الدور الحالي</h3>
+          <div id="turnCard" class="turn-card"></div>
+          <div class="dice-area">
+            <div id="dice" class="dice">🎲</div>
+            <button id="rollBtn" class="btn primary roll-btn">ارمِ النرد 🎲</button>
+          </div>
+          <p id="hint" class="muted hint"></p>
+        </div>
+
+        <div class="panel side-card">
+          <h3>اللاعبون</h3>
+          <div id="playersList" class="players-list"></div>
+        </div>
+
+        <div class="panel side-card legend">
+          <h3>القواعد</h3>
+          <p>🎲 اخرج حجراً من القاعدة عند رمي ٦</p>
+          <p>⭐ المربعات الآمنة لا يحدث فيها أسر</p>
+          <p>⚔️ اهبط على خصم لتعيده للقاعدة</p>
+          <p>🏁 أدخل أحجارك الأربعة للمركز لتفوز</p>
+        </div>
+
+        <button id="newBtn" class="btn ghost">لعبة جديدة 🔄</button>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="ludo.js"></script>
+</body>
+</html>

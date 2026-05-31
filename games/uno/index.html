@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أونو · Game Hub</title>
+  <link rel="stylesheet" href="../../css/theme.css" />
+  <link rel="stylesheet" href="uno.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>" />
+</head>
+<body>
+  <div class="container game-shell">
+    <div id="header"></div>
+    <div id="status" class="status-bar"></div>
+
+    <div class="uno-table panel">
+      <!-- opponents -->
+      <div id="opponents" class="opponents"></div>
+
+      <!-- center: deck + discard + direction -->
+      <div class="center-row">
+        <div class="deck-wrap">
+          <div id="deck" class="uno-card back" title="اسحب بطاقة">+</div>
+          <span class="deck-label">السحب</span>
+        </div>
+
+        <div class="dir-indicator" id="dirIndicator">🔄</div>
+
+        <div class="discard-wrap">
+          <div id="discard" class="discard"></div>
+          <span class="deck-label" id="colorLabel"></span>
+        </div>
+      </div>
+
+      <!-- player hand -->
+      <div class="player-zone">
+        <div class="player-head">
+          <span id="handLabel">يدك</span>
+          <button id="unoBtn" class="btn gold sm">أونو! 🔥</button>
+        </div>
+        <div id="hand" class="player-hand"></div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:center; margin-top:14px;">
+      <button id="newBtn" class="btn ghost">لعبة جديدة 🔄</button>
+    </div>
+  </div>
+
+  <!-- color picker overlay -->
+  <div id="colorPicker" class="overlay hidden">
+    <div class="dialog center">
+      <h2>اختر لوناً 🎨</h2>
+      <div class="color-choices">
+        <button class="color-choice" data-c="red" style="background:#ff5d73">أحمر</button>
+        <button class="color-choice" data-c="yellow" style="background:#ffd166;color:#3a2a00">أصفر</button>
+        <button class="color-choice" data-c="green" style="background:#29d398;color:#00301f">أخضر</button>
+        <button class="color-choice" data-c="blue" style="background:#4d96ff">أزرق</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="uno.js"></script>
+</body>
+</html>

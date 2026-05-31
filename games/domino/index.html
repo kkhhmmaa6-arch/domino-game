@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدومينو · Game Hub</title>
+  <link rel="stylesheet" href="../../css/theme.css" />
+  <link rel="stylesheet" href="domino.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🁢</text></svg>" />
+</head>
+<body>
+  <div class="container game-shell">
+    <div id="header"></div>
+    <div id="status" class="status-bar"></div>
+
+    <div class="dom-layout">
+      <!-- Opponent -->
+      <div class="opp-area panel" id="oppArea"></div>
+
+      <!-- Table / chain -->
+      <div class="table-area panel">
+        <div class="table-felt">
+          <div id="chain" class="chain"></div>
+        </div>
+        <div class="table-controls">
+          <button id="drawBtn" class="btn gold">اسحب من المخزن 🀫</button>
+          <button id="passBtn" class="btn ghost">تمرير الدور ⏭</button>
+          <span id="boneyardInfo" class="chip"></span>
+        </div>
+      </div>
+
+      <!-- Player hand -->
+      <div class="hand-area panel">
+        <div class="hand-head">
+          <span id="handLabel">يدك</span>
+          <span id="endsInfo" class="chip"></span>
+        </div>
+        <div id="hand" class="hand"></div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:center; margin-top:16px;">
+      <button id="newBtn" class="btn ghost">لعبة جديدة 🔄</button>
+    </div>
+  </div>
+
+  <script type="module" src="domino.js"></script>
+</body>
+</html>

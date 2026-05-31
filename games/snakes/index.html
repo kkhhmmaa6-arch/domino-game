@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السلم والثعبان · Game Hub</title>
+  <link rel="stylesheet" href="../../css/theme.css" />
+  <link rel="stylesheet" href="snakes.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>" />
+</head>
+<body>
+  <div class="container game-shell">
+    <div id="header"></div>
+    <div id="status" class="status-bar"></div>
+
+    <div class="sl-layout">
+      <div class="board-wrap panel">
+        <div id="board" class="sl-board"></div>
+      </div>
+
+      <aside class="sl-side">
+        <div class="panel side-card">
+          <h3>الدور الحالي</h3>
+          <div id="turnCard" class="turn-card"></div>
+          <div class="dice-area">
+            <div id="dice" class="dice">🎲</div>
+            <button id="rollBtn" class="btn primary roll-btn">ارمِ النرد 🎲</button>
+          </div>
+          <p id="hint" class="muted hint"></p>
+        </div>
+
+        <div class="panel side-card">
+          <h3>اللاعبون</h3>
+          <div id="playersList" class="players-list"></div>
+        </div>
+
+        <div class="panel side-card legend">
+          <h3>كيف تلعب؟</h3>
+          <p>🪜 السلالم ترفعك للأعلى</p>
+          <p>🐍 الثعابين تُنزلك للأسفل</p>
+          <p>🎯 أول من يصل للخانة ١٠٠ يفوز</p>
+          <p>✨ النرد ٦ يمنحك رمية إضافية</p>
+        </div>
+
+        <div class="row">
+          <button id="newBtn" class="btn ghost">لعبة جديدة 🔄</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="snakes.js"></script>
+</body>
+</html>

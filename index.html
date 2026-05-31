@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صالة الألعاب · Game Hub</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🎮</span>
+        <span>صالة <span class="grad">الألعاب</span></span>
+      </div>
+      <nav class="row">
+        <span class="chip">🤖 ٥ مستويات للبوت</span>
+        <span class="chip">👥 لعب جماعي</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>العب أشهر الألعاب <span class="grad">في مكان واحد</span></h1>
+        <p>شطرنج، ليدو، أونو، دومينو، والسلم والثعبان — بواجهات أنيقة لكل لعبة.
+           تحدَّ الذكاء الاصطناعي بخمسة مستويات صعوبة، أو العب مع أصدقائك على نفس الجهاز.</p>
+        <div class="row">
+          <a class="btn primary" href="#games">تصفّح الألعاب ↓</a>
+          <span class="chip">🎯 لا يحتاج تثبيت</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="float f1">♟️</span>
+        <span class="float f2">🎲</span>
+        <span class="float f3">🎴</span>
+        <span class="float f4">🁢</span>
+        <span class="float f5">🐍</span>
+        <span class="float f6">🪜</span>
+      </div>
+    </section>
+
+    <section id="games">
+      <h2 class="section-title">اختر لعبتك</h2>
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <footer class="foot">
+      <p>صُنع بحب · جميع الألعاب تعمل في المتصفح بدون إنترنت 💜</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { el } from "./js/common.js";
+
+    const games = [
+      { id: "chess",  title: "الشطرنج", en: "Chess", emoji: "♟️",
+        desc: "اللعبة الملكية. حرّك قطعك بذكاء وكِش ملك خصمك.",
+        accent: "linear-gradient(135deg,#7c5cff,#00d4ff)" },
+      { id: "ludo",   title: "ليدو", en: "Ludo", emoji: "🎲",
+        desc: "سباق الأحجار الأربعة حول اللوح. من يصل أولاً يفوز!",
+        accent: "linear-gradient(135deg,#29d398,#4d96ff)" },
+      { id: "uno",    title: "أونو", en: "UNO", emoji: "🎴",
+        desc: "طابق اللون أو الرقم وتخلّص من كل بطاقاتك أولاً.",
+        accent: "linear-gradient(135deg,#ff5d73,#ff924c)" },
+      { id: "domino", title: "الدومينو", en: "Domino", emoji: "🁢",
+        desc: "صِل الأحجار من نفس النقاط وكن أول من ينتهي.",
+        accent: "linear-gradient(135deg,#ffd166,#ff924c)" },
+      { id: "snakes", title: "السلم والثعبان", en: "Snakes & Ladders", emoji: "🐍",
+        desc: "ارمِ النرد، اصعد السلالم واحذر الثعابين حتى الخانة ١٠٠.",
+        accent: "linear-gradient(135deg,#4d96ff,#7c5cff)" },
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+    games.forEach((g, i) => {
+      const card = el("a", {
+        class: "game-card",
+        href: `games/${g.id}/index.html`,
+        style: { animationDelay: `${i * 80}ms` },
+      },
+        el("div", { class: "card-emoji", style: { background: g.accent } }, g.emoji),
+        el("div", { class: "card-body" },
+          el("h3", {}, g.title),
+          el("span", { class: "card-en" }, g.en),
+          el("p", {}, g.desc),
+          el("div", { class: "card-tags" },
+            el("span", { class: "chip" }, "🤖 بوت"),
+            el("span", { class: "chip" }, "👥 أصدقاء")
+          )
+        ),
+        el("span", { class: "card-go" }, "العب ▶")
+      );
+      grid.append(card);
+    });
+  </script>
+</body>
+</html>

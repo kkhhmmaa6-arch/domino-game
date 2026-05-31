@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشطرنج · Game Hub</title>
+  <link rel="stylesheet" href="../../css/theme.css" />
+  <link rel="stylesheet" href="chess.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>" />
+</head>
+<body>
+  <div class="container game-shell">
+    <div id="header"></div>
+    <div id="status" class="status-bar"></div>
+
+    <div class="chess-layout">
+      <div class="board-side">
+        <div class="captured" id="capTop"></div>
+        <div class="board-frame panel">
+          <div id="board" class="chess-board"></div>
+        </div>
+        <div class="captured" id="capBottom"></div>
+      </div>
+
+      <aside class="chess-side">
+        <div class="panel side-card">
+          <h3>الحالة</h3>
+          <div id="turnCard" class="turn-card"></div>
+          <p id="thinking" class="muted hint"></p>
+        </div>
+        <div class="panel side-card">
+          <h3>سجل النقلات</h3>
+          <div id="moveList" class="move-list"></div>
+        </div>
+        <div class="row">
+          <button id="undoBtn" class="btn ghost">تراجع ↩</button>
+          <button id="newBtn" class="btn ghost">لعبة جديدة 🔄</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- promotion picker -->
+  <div id="promo" class="overlay hidden">
+    <div class="dialog center">
+      <h2>ترقية البيدق ♟️→</h2>
+      <div class="promo-choices" id="promoChoices"></div>
+    </div>
+  </div>
+
+  <script type="module" src="chess.js"></script>
+</body>
+</html>
